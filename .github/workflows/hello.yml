@@ -4,10 +4,12 @@ name: Claude Hello
 # even when your computer is off. Runs on GitHub's servers.
 #
 # Times are in UTC. Edit the hours below to fit your day (see README).
-# Default: 00:07, 05:07, 10:07, 15:07, 20:07 UTC.
+# Use 4 pings, 5 hours apart. A 5th ping would land inside the night's
+# last window and push the morning one off by an hour or more.
+# Default: 00:20, 05:20, 10:20, 15:20 UTC.
 on:
   schedule:
-    - cron: "7 0,5,10,15,20 * * *"
+    - cron: "20 0,5,10,15 * * *"
   workflow_dispatch: # lets you press "Run workflow" to test it
 
 jobs:

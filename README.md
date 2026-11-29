@@ -49,7 +49,7 @@ into a file, an issue or a public repo. Only put it in the repo secret.
 In Claude Code, run `/schedule` (or open **Scheduled tasks** at claude.ai/code) and create a task:
 
 - Prompt: `Reply with just: Hello`
-- Schedule: Custom, `7 0,5,10,15,20 * * *` (add `CRON_TZ=Asia/Bangkok ` in front to use your own time zone)
+- Schedule: Custom, `20 0,5,10,15 * * *` (add `CRON_TZ=Asia/Bangkok ` in front to use your own time zone)
 
 Tasks can run at most once an hour, which is plenty here.
 
@@ -71,29 +71,36 @@ Log: `%USERPROFILE%\.claude-hello\hello.log`. Remove it with `.\install.ps1 -Uni
 chmod +x mac-linux/hello.sh
 crontab -e
 # add this line (local time):
-7 0,5,10,15,20 * * * /full/path/to/mac-linux/hello.sh
+20 0,5,10,15 * * * /full/path/to/mac-linux/hello.sh
 ```
 
 ---
 
 ## Choosing your times
 
-A day has 24 hours, so five pings 5 hours apart leave one 4-hour gap. Put that gap
-while you sleep. Pick the hour of your **first ping**: about 2 to 3 hours before you
-usually start.
+Use **4 pings, 5 hours apart**, and leave the remaining 9 hours empty overnight.
+Pick the time of your **first ping**: about 2 to 3 hours before you usually start.
+
+Why not 5 pings? A window lasts 5 hours. A 5th ping late at night starts a window
+that's still running when the morning ping fires, so the morning ping does nothing
+and your day's chain starts late.
 
 Example for someone who starts at 09:00:
 
 | Local time pings | Your first reset |
 |---|---|
-| 06:07, 11:07, 16:07, 21:07, 02:07 | 11:07 |
+| 06:20, 11:20, 16:20, 21:20 | 11:20 |
 
 GitHub Actions uses **UTC**. Subtract your UTC offset. For Bangkok (UTC+7), local
-06:07 is 23:07 UTC, so the line becomes:
+06:20 is 23:20 UTC the day before, so the line becomes:
 
 ```yaml
-- cron: "7 23,4,9,14,19 * * *"
+- cron: "20 23,4,9,14 * * *"
 ```
+
+**Tip:** if you use Claude late at night, that window can still be running at your
+first ping and swallow it. Set the first ping a bit later, or check the reset time
+in Claude's usage panel and set the first ping just after it.
 
 ## Good to know
 
