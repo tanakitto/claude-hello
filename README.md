@@ -14,12 +14,29 @@ two hours into your morning instead of five.
 
 ---
 
-## Pick a way to run it
+## Easiest: let Claude set it up (2 minutes, no coding)
+
+1. Download [`skills/claude-hello/SKILL.md`](skills/claude-hello/SKILL.md). It's one page of
+   plain instructions for Claude. Read it first: it's good practice with any file you hand to Claude.
+2. Open the **Claude desktop app → Code tab** (or Claude Code in a terminal) and start a new session.
+3. Drag the file in and type: **Set this up for me.**
+4. Claude asks when you usually start, works out your 4 ping times, creates a cloud
+   scheduled task (Haiku, no connectors), and runs it once to test it.
+
+It runs in Anthropic's cloud, so it works with your computer off. To change or pause it
+later, drag the file in again and say "move my Claude Hello pings later" or "pause Claude Hello".
+
+**Want it installed for good?** Put the folder at `~/.claude/skills/claude-hello/`
+(Windows: `%USERPROFILE%\.claude\skills\claude-hello\`). Then just say "set up Claude Hello" any time.
+
+---
+
+## Other ways to run it
 
 | Option | Works with PC off? | Setup |
 |---|---|---|
-| **A. GitHub Actions** (recommended) | ✅ yes | 5 minutes, free GitHub account |
-| **B. Claude Code scheduled task** | ✅ yes | 2 minutes, nothing to install |
+| **A. GitHub Actions** | ✅ yes | 5 minutes, free GitHub account |
+| **B. Claude Code scheduled task, by hand** | ✅ yes | 2 minutes, nothing to install |
 | **C. Windows Task Scheduler** | ❌ PC must be on or asleep | 1 command |
 | **D. macOS / Linux cron** | ❌ computer must be on | 1 line |
 
@@ -46,12 +63,14 @@ into a file, an issue or a public repo. Only put it in the repo secret.
 
 ### B. Claude Code scheduled task (runs on Anthropic's cloud)
 
-In Claude Code, run `/schedule` (or open **Scheduled tasks** at claude.ai/code) and create a task:
+Open **claude.ai/code/routines → New task → Set up manually**:
 
-- Prompt: `Reply with just: Hello`
-- Schedule: Custom, `20 0,5,10,15 * * *` (add `CRON_TZ=Asia/Bangkok ` in front to use your own time zone)
-
-Tasks can run at most once an hour, which is plenty here.
+- Name: `Claude Hello`. Instructions: `Reply with just: Hello. Do not use any tools.`
+- Model: **Haiku**.
+- Trigger: **Schedule → Custom**. The box starts with your time zone (e.g. `CRON_TZ=Asia/Bangkok`).
+  After it, put your 4 times, e.g. `20 6,11,16,21 * * *`, and check the English preview.
+- Repository: **None**. Under "Runs with", remove every connector.
+- **Create**, then **Run now** to test.
 
 ### C. Windows
 
