@@ -12,6 +12,16 @@ two hours into your morning instead of five.
 > Not affiliated with Anthropic. Uses your own Claude account through the official
 > Claude Code CLI. Each ping uses a very small amount of your limit.
 
+### Who this is for
+
+Under the hood, Claude Hello is just a Claude Code **scheduled task** that says "Hello".
+If you already know scheduled tasks, you don't need this: set one up yourself with
+[these settings](#b-claude-code-scheduled-task-runs-on-anthropics-cloud).
+
+It's made for people who are new to Claude, don't know scheduled tasks exist, or find
+setting one up confusing (which times? which model? why not every 5 hours?). Drop in
+the skill file and Claude works out your times and sets it up for you.
+
 ---
 
 ## Easiest: let Claude set it up (2 minutes, no coding)
